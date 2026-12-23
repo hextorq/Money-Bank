@@ -17,7 +17,7 @@ function MonkeyBookTrans() {
       setError("");
 
       const response = await fetch(
-        "http://localhost:5001/api/transactions"
+        "http://103.135.230.175:5001/api/transactions"
       );
 
       const data = await response.json();
@@ -53,7 +53,7 @@ function MonkeyBookTrans() {
       setError("");
 
       const response = await fetch(
-        `http://localhost:5001/api/transactions/${id}`,
+        `http://103.135.230.175:5001/api/transactions/${id}`,
         { method: "DELETE" }
       );
 

@@ -70,7 +70,7 @@ function AddTransaction({ mode, transaction, onClose, onSuccess }) {
       throw new Error("Transaction ID is missing.");
     }
 
-    const baseUrl = "http://localhost:5001/api/transactions";
+    const baseUrl = "http://103.135.230.175:5001/api/transactions";
 
     const url = isEditing
       ? `${baseUrl}/${transaction.id}`
