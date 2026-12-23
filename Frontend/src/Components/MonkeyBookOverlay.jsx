@@ -1,4 +1,3 @@
-
 import { useEffect, useState } from "react";
 import AddTransaction from "../Components/AddNewTrans";
 
@@ -12,59 +11,56 @@ function MonkeyBookTrans() {
   const [selectedTransaction, setSelectedTransaction] = useState(null);
   const [searchValue, setSearchValue] = useState("");
 
-  const normalizedSearch = searchValue.trim().toLocaleLowerCase();
-  const filteredTransactions = transactions.filter((item) =>
-    [
-      item.date,
-      item.description,
-      item.amount,
-      item.type,
-      item.remarks,
-    ].some((value) =>
-      String(value ?? "").toLocaleLowerCase().includes(normalizedSearch)
-    )
-  );
+  // GET all transactions
+  const getTransactions = async () => {
+    try {
+      setError("");
 
+      const response = await fetch(
+        "http://localhost:5001/api/transactions"
+      );
 
-const getTransactions = async () => {
-  try {
-    const response = await fetch("http://localhost:8000/tracks");
+      const data = await response.json();
 
-    if (!response.ok) {
-      throw new Error("Failed to fetch transactions");
+      if (!response.ok) {
+        throw new Error(data.message || "Failed to fetch transactions");
+      }
+
+      setTransactions(data);
+    } catch (err) {
+      setError(err.message);
+    } finally {
+      setLoading(false);
     }
+  };
 
-    const data = await response.json();
-    setTransactions(data);
-  } catch (err) {
-    setError(err.message);
-  } finally {
-    setLoading(false);
-  }
-};
+  useEffect(() => {
+    getTransactions();
+  }, []);
 
-useEffect(() => {
-  getTransactions();
-}, []);
-
- 
-  // EDIT BUTTON
+  // EDIT transaction
   const handleEdit = (item) => {
     setFormMode("edit");
     setSelectedTransaction(item);
     setShowForm(true);
   };
 
-  // DELETE BUTTON
+  // DELETE transaction
   const handleDelete = async (id) => {
+    if (!window.confirm("Delete this transaction?")) return;
+
     try {
+      setError("");
+
       const response = await fetch(
-        `http://localhost:8000/tracks/${id}`,
+        `http://localhost:5001/api/transactions/${id}`,
         { method: "DELETE" }
       );
 
+      const data = await response.json();
+
       if (!response.ok) {
-        throw new Error("Failed to delete transaction");
+        throw new Error(data.message || "Failed to delete transaction");
       }
 
       setTransactions((prev) =>
@@ -75,16 +71,33 @@ useEffect(() => {
     }
   };
 
-  if (loading) return <p>Loading transactions...</p>;
-  if (error) return <p>{error}</p>;
+  // Search
+  const normalizedSearch = searchValue.trim().toLowerCase();
 
-  return (
-    <section id="MonkeyBookTrans">
+  const filteredTransactions = transactions.filter((item) =>
+    [
+      item.created_at?.slice(0, 10),
+      item.transaction_name,
+      item.amount,
+      item.transaction_type,
+      item.description,
+    ].some((value) =>
+      String(value ?? "").toLowerCase().includes(normalizedSearch)
+    )
+  );
+
+  if (loading) return <p>Loading transactions...</p>;
+
+
+ return (
+  <section id="MonkeyBookTrans">
     <div className="monkey-book-panel">
+      {error && <p className="error-message" role="alert">{error}</p>}
       <div className="transaction-list-toolbar">
         <h1 className="monkey-book-title">
           Monkey Transactions
         </h1>
+
         <form
           className="transaction-search"
           role="search"
@@ -93,6 +106,7 @@ useEffect(() => {
           <label className="visually-hidden" htmlFor="transaction-search">
             Search transactions
           </label>
+
           <input
             id="transaction-search"
             type="search"
@@ -100,6 +114,7 @@ useEffect(() => {
             value={searchValue}
             onChange={(event) => setSearchValue(event.target.value)}
           />
+
           {searchValue && (
             <button
               className="transaction-search-clear"
@@ -117,7 +132,7 @@ useEffect(() => {
           <thead>
             <tr>
               <th>Date</th>
-              <th>Description</th>
+              <th>Transaction Name</th>
               <th>Amount</th>
               <th>Type</th>
               <th>Remarks</th>
@@ -129,8 +144,9 @@ useEffect(() => {
           <tbody>
             {filteredTransactions.map((item) => (
               <tr key={item.id}>
-                <td>{item.date}</td>
-                <td>{item.description}</td>
+                <td>{item.created_at?.slice(0, 10)}</td>
+
+                <td>{item.transaction_name}</td>
 
                 <td className="amount">
                   ₹{Number(item.amount).toFixed(2)}
@@ -139,21 +155,22 @@ useEffect(() => {
                 <td>
                   <span
                     className={`type-badge ${
-                      String(item.type).toLowerCase() === "income"
+                      String(item.transaction_type).toLowerCase() === "income"
                         ? "type-badge--income"
                         : "type-badge--expense"
                     }`}
                   >
-                    {item.type}
+                    {item.transaction_type}
                   </span>
                 </td>
 
                 <td className="transaction-remarks">
-                  {item.remarks}
+                  {item.description || "-"}
                 </td>
 
                 <td>
                   <button
+                    type="button"
                     className="edit-btn"
                     onClick={() => handleEdit(item)}
                   >
@@ -163,6 +180,7 @@ useEffect(() => {
 
                 <td>
                   <button
+                    type="button"
                     className="delete-btn"
                     onClick={() => handleDelete(item.id)}
                   >
@@ -180,23 +198,24 @@ useEffect(() => {
           No transactions found.
         </p>
       )}
+
       {transactions.length > 0 && filteredTransactions.length === 0 && (
         <p className="transaction-empty">
-          No transactions match “{searchValue.trim()}”. Try another search.
+          No transactions match “{searchValue.trim()}”.
         </p>
       )}
 
       {showForm && (
-  <AddTransaction
-    mode={formMode}
-    transaction={selectedTransaction}
-    onClose={() => setShowForm(false)}
-    onSuccess={getTransactions}
-  />
-)}
+        <AddTransaction
+          mode={formMode}
+          transaction={selectedTransaction}
+          onClose={() => setShowForm(false)}
+          onSuccess={getTransactions}
+        />
+      )}
     </div>
-    </section>
-  );
+  </section>
+);
 }
 
 export default MonkeyBookTrans;
