@@ -236,5 +236,5 @@ function AddTransaction({ mode, transaction, onClose, onSuccess }) {
     </section>
   </div>
 );
-
+}
 export default AddTransaction;
