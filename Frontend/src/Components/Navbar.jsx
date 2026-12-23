@@ -34,7 +34,10 @@ function Navbar() {
           <Link to="/workspace">WorkSpace</Link>
         </li>
         <li>
-          <Link to="/contact">sign-in</Link>
+          <Link to="/signin">Sign In</Link>
+        </li>
+         <li>
+          <Link to="/signup">Sign Up</Link>
         </li>
       </ul>
     </nav>
