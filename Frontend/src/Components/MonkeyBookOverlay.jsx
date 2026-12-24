@@ -30,6 +30,9 @@ function MonkeyBookTrans() {
 
   useEffect(() => {
     getTransactions();
+    window.addEventListener("transactions-changed", getTransactions);
+    return () =>
+      window.removeEventListener("transactions-changed", getTransactions);
   }, []);
 
   // EDIT transaction

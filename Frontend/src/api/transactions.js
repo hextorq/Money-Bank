@@ -23,6 +23,11 @@ async function request(path = "", options = {}) {
     throw new Error(data.message || "Request failed");
   }
 
+  // Tell the list and totals to reload after any change
+  if (options.method) {
+    window.dispatchEvent(new Event("transactions-changed"));
+  }
+
   return data;
 }
 
