@@ -1,6 +1,7 @@
 
 import { useEffect, useState } from "react";
 
+import { addTransaction, updateTransaction } from "../api/transactions";
 
 function AddTransaction({ mode, transaction, onClose, onSuccess }) {
   const [formData, setFormData] = useState({
@@ -70,30 +71,18 @@ function AddTransaction({ mode, transaction, onClose, onSuccess }) {
       throw new Error("Transaction ID is missing.");
     }
 
-    const baseUrl = "http://103.135.230.175:5001/api/transactions";
-
-    const url = isEditing
-      ? `${baseUrl}/${transaction.id}`
-      : baseUrl;
-
-    const response = await fetch(url, {
-      method: isEditing ? "PUT" : "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
+    const payload = {
         transaction_name: formData.description,
         amount: Number(formData.amount),
         transaction_type: formData.type.toLowerCase(),
         description: formData.remarks || null,
         created_at: formData.date,
-      }),
-    });
+    };
 
-    const data = await response.json();
-
-    if (!response.ok) {
-      throw new Error(data.message || "Transaction request failed.");
+    if (isEditing) {
+      await updateTransaction(transaction.id, payload);
+    } else {
+      await addTransaction(payload);
     }
 
     await onSuccess?.();

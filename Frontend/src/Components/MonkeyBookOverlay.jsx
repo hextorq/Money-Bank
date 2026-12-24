@@ -1,5 +1,9 @@
 import { useEffect, useState } from "react";
 import AddTransaction from "../Components/AddNewTrans";
+import {
+  getTransactions as fetchTransactions,
+  deleteTransaction,
+} from "../api/transactions";
 
 function MonkeyBookTrans() {
   const [transactions, setTransactions] = useState([]);
@@ -16,17 +20,7 @@ function MonkeyBookTrans() {
     try {
       setError("");
 
-      const response = await fetch(
-        "http://103.135.230.175:5001/api/transactions"
-      );
-
-      const data = await response.json();
-
-      if (!response.ok) {
-        throw new Error(data.message || "Failed to fetch transactions");
-      }
-
-      setTransactions(data);
+      setTransactions(await fetchTransactions());
     } catch (err) {
       setError(err.message);
     } finally {
@@ -52,16 +46,7 @@ function MonkeyBookTrans() {
     try {
       setError("");
 
-      const response = await fetch(
-        `http://103.135.230.175:5001/api/transactions/${id}`,
-        { method: "DELETE" }
-      );
-
-      const data = await response.json();
-
-      if (!response.ok) {
-        throw new Error(data.message || "Failed to delete transaction");
-      }
+      await deleteTransaction(id);
 
       setTransactions((prev) =>
         prev.filter((item) => item.id !== id)

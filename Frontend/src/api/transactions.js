@@ -1,3 +1,5 @@
+import { getToken, logout } from "./auth";
+
 const BASE_URL = `${import.meta.env.VITE_API_URL || "http://localhost:5001"}/api/transactions`;
 
 async function request(path = "", options = {}) {
@@ -5,11 +7,17 @@ async function request(path = "", options = {}) {
     ...options,
     headers: {
       "Content-Type": "application/json",
+      Authorization: `Bearer ${getToken()}`,
       ...options.headers,
     },
   });
 
   const data = await response.json();
+
+  if (response.status === 401) {
+    logout();
+    window.location.assign("/signin");
+  }
 
   if (!response.ok) {
     throw new Error(data.message || "Request failed");
