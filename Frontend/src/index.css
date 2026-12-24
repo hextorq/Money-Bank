@@ -1733,3 +1733,31 @@ button {
   }
 }
 
+
+/* Profit card */
+.profit {
+  padding: 28px;
+  border-radius: 18px;
+  background: #eef2fb;
+  border: 1px solid #d3ddf3;
+  border-left: 5px solid #4a6fc4;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
+}
+
+.profit h2 {
+  font-size: 30px;
+  margin: 14px 0;
+  color: #183b2b;
+}
+
+.profit p {
+  color: #4a6fc4;
+  font-size: 14px;
+  margin-bottom: 0;
+}
+
+@media (min-width: 901px) {
+  .quickview-cards {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
