@@ -20,7 +20,9 @@ function MonkeyBookTrans() {
     try {
       setError("");
 
-      setTransactions(await fetchTransactions());
+      // Highest id = added last, so it goes on top
+      const data = await fetchTransactions();
+      setTransactions(data.sort((a, b) => Number(b.id) - Number(a.id)));
     } catch (err) {
       setError(err.message);
     } finally {
