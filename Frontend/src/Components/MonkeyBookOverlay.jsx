@@ -16,13 +16,11 @@ function MonkeyBookTrans() {
   const [searchValue, setSearchValue] = useState("");
 
   // GET all transactions
-    // GET all transactions, last added first
   const getTransactions = async () => {
     try {
       setError("");
 
-      const data = await fetchTransactions();
-      setTransactions(data.sort((a, b) => Number(b.id) - Number(a.id)));
+      setTransactions(await fetchTransactions());
     } catch (err) {
       setError(err.message);
     } finally {
