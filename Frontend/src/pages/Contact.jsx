@@ -16,7 +16,7 @@ import Reveal from "../components/Reveal";
 import { site } from "../data/site";
 import { faqs } from "../data/faqs";
 import { telLink, waLink, intentMessage } from "../lib/whatsapp";
-import frontageImage from "../assets/images/gmap/unnamed.jpg";
+// import frontageImage from "../assets/images/gmap/unnamed.jpg";
 
 export default function Contact() {
   return (
