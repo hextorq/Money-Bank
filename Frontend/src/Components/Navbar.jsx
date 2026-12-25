@@ -47,7 +47,7 @@ function Navbar() {
       <ul className="nav-links">
         <li><NavLink to="/home">Home</NavLink></li>
         <li><NavLink to="/workspace">WorkSpace</NavLink></li>
-        <li>Export</li>
+        <li><Exportpdf /></li>
         <li>
           <button
             type="button"
