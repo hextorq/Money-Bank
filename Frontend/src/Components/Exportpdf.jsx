@@ -71,7 +71,7 @@ function ExportPdf() {
 
       const doc = new jsPDF();
       doc.setFontSize(18);
-      doc.text("Money & Monkey Report", 14, 18);
+      doc.text("Money Bank Report", 14, 18);
       doc.setFontSize(11);
       doc.text(`${label} | Type: ${type || "all"}`, 14, 26);
       doc.text(
