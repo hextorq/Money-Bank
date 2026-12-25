@@ -11,7 +11,7 @@ function Navbar() {
   return (
     <nav className="navbar">
       <Link to="/home" className="logo">
-        Money & Monkey
+        Money Bank
       </Link>
 
       <button
