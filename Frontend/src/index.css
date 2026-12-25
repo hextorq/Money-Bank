@@ -1995,3 +1995,30 @@ body:has(.navbar) {
     display: none;
   }
 }
+
+/* Password eye button */
+.password-field {
+  position: relative;
+  display: block;
+}
+
+.password-field input {
+  padding-right: 46px;
+}
+
+.auth-card .password-field .eye-button,
+.auth-card .password-field .eye-button:hover,
+.auth-card .password-field .eye-button:active {
+  position: absolute;
+  top: 50%;
+  right: 6px;
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  background: none;
+  box-shadow: none;
+  color: #244331;
+  transform: translateY(-50%);
+}
