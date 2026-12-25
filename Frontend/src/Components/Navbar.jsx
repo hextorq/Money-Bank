@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Link, NavLink, useNavigate } from "react-router-dom";
 import AddTransaction from "../Components/AddNewTrans";
 import { logout } from "../api/auth";
-import ExportPdf from "./ExportPdf";
+import ExportPdf from "./Exportpdf";
 
 function Navbar() {
   const navigate = useNavigate();
