@@ -2,6 +2,15 @@ import { useEffect, useState } from "react";
 
 import { addTransaction, updateTransaction } from "../api/transactions";
 
+// "12+12+34" -> 58, or NaN if the text isn't valid
+const sumAmount = (text) => {
+  const parts = String(text)
+    .split("+")
+    .map((part) => part.trim());
+  if (!parts.every((part) => /^\d+(\.\d{1,2})?$/.test(part))) return NaN;
+  return Math.round(parts.reduce((sum, n) => sum + Number(n), 0) * 100) / 100;
+};
+
 function AddTransaction({ mode, transaction, onClose, onSuccess }) {
   const [formData, setFormData] = useState({
     date: "",
@@ -70,9 +79,14 @@ function AddTransaction({ mode, transaction, onClose, onSuccess }) {
         throw new Error("Transaction ID is missing.");
       }
 
+      const total = sumAmount(formData.amount);
+      if (!(total > 0)) {
+        throw new Error("Enter a valid amount, such as 58 or 12+12+34.");
+      }
+
       const payload = {
         transaction_name: formData.description,
-        amount: Number(formData.amount),
+        amount: total,
         transaction_type: formData.type.toLowerCase(),
         description: formData.remarks || null,
         created_at: formData.date,
@@ -155,16 +169,21 @@ function AddTransaction({ mode, transaction, onClose, onSuccess }) {
             <div className="transaction-amount-input">
               <span aria-hidden="true">₹</span>
               <input
-                type="number"
+                type="text"
+                inputMode="text"
                 name="amount"
-                placeholder="0.00"
-                min="0.01"
-                step="0.01"
+                placeholder="0.00 or 0+0+0"
                 value={formData.amount}
                 onChange={handleChange}
                 required
               />
             </div>
+            {String(formData.amount).includes("+") &&
+              sumAmount(formData.amount) > 0 && (
+                <small>
+                  Total: ₹{sumAmount(formData.amount).toLocaleString("en-IN")}
+                </small>
+              )}
           </label>
 
           <label className="transaction-field">
