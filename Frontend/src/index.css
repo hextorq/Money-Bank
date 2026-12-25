@@ -1941,7 +1941,7 @@ body:has(.navbar) {
 /* Collapsing sidebar */
 .nav-arrow {
   position: absolute;
-  top: 50%;
+  top: 16px;
   right: 0;
   width: 18px;
   height: 56px;
