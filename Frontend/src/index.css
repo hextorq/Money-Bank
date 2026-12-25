@@ -2039,4 +2039,5 @@ body:has(.navbar) {
 
 .navbar .nav-links .nav-export:hover {
   background: rgba(255, 255, 255, 0.12);
+  color: #86efac;
 }
