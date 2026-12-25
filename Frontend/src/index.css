@@ -1557,7 +1557,8 @@ button {
 }
 
 .income,
-.expences {
+.expences,
+.profit {
   padding: 28px;
   border-radius: 18px;
   box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
@@ -1577,7 +1578,8 @@ button {
 }
 
 .income:hover,
-.expences:hover{
+.expences:hover,
+.profit:hover{
   transform: translateY(-4px);
   box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
 }
@@ -1741,8 +1743,6 @@ button {
   background: #eef2fb;
   border: 1px solid #d3ddf3;
   border-left: 5px solid #4a6fc4;
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
 .profit h2 {
