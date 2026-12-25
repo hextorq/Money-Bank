@@ -1848,3 +1848,48 @@ body:has(.navbar) {
     padding-left: 0;
   }
 }
+
+/*filter*/
+.filter-toggle {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  place-items: center;
+  border: 1px solid #e1e7de;
+  border-radius: 10px;
+  background: #fff;
+  color: #294b37;
+  cursor: pointer;
+}
+
+.filter-toggle--on {
+  background: #294b37;
+  color: #fff;
+}
+
+.filter-panel {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.filter-panel label {
+  display: grid;
+  gap: 6px;
+  color: #465749;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.filter-panel input,
+.filter-panel select {
+  height: 40px;
+  padding: 0 12px;
+  border: 1px solid #e1e7de;
+  border-radius: 9px;
+  background: #fff;
+  color: #283c30;
+}

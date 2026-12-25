@@ -4,6 +4,7 @@ import {
   getTransactions as fetchTransactions,
   deleteTransaction,
 } from "../api/transactions";
+import "./TransactionFilter.css";
 
 function MonkeyBookTrans() {
   const [transactions, setTransactions] = useState([]);
@@ -14,6 +15,11 @@ function MonkeyBookTrans() {
   const [formMode, setFormMode] = useState("edit");
   const [selectedTransaction, setSelectedTransaction] = useState(null);
   const [searchValue, setSearchValue] = useState("");
+
+  const [showFilters, setShowFilters] = useState(false);
+  const [month, setMonth] = useState(""); // YYYY-MM
+  const [date, setDate] = useState(""); // YYYY-MM-DD
+  const [type, setType] = useState(""); // "", "income" or "expense"
 
   // GET all transactions
   const getTransactions = async () => {
@@ -64,7 +70,18 @@ function MonkeyBookTrans() {
   // Search
   const normalizedSearch = searchValue.trim().toLowerCase();
 
+  const isFiltered = Boolean(month || date || type);
+
+  const clearFilters = () => {
+    setMonth("");
+    setDate("");
+    setType("");
+  };
+
   const filteredTransactions = transactions.filter((item) =>
+    (!month || item.created_at?.startsWith(month)) &&
+    (!date || item.created_at?.startsWith(date)) &&
+    (!type || item.transaction_type?.toLowerCase() === type) &&
     [
       item.created_at?.slice(0, 10),
       item.transaction_name,
@@ -114,8 +131,52 @@ function MonkeyBookTrans() {
               Clear
             </button>
           )}
+          <button
+            type="button"
+            className={`filter-toggle ${isFiltered ? "filter-toggle--on" : ""}`}
+            onClick={() => setShowFilters((open) => !open)}
+            aria-expanded={showFilters}
+            aria-label="Filter transactions"
+            title="Filter"
+          >
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" strokeWidth="2" strokeLinejoin="round"
+              aria-hidden="true">
+              <path d="M3 5h18l-7 8v6l-4-2v-4z" />
+            </svg>
+          </button>
         </form>
       </div>
+
+      {showFilters && (
+        <div className="filter-panel">
+          <label>
+            Month
+            <input type="month" value={month}
+              onChange={(e) => { setMonth(e.target.value); setDate(""); }} />
+          </label>
+
+          <label>
+            Date
+            <input type="date" value={date}
+              onChange={(e) => { setDate(e.target.value); setMonth(""); }} />
+          </label>
+
+          <label>
+            Type
+            <select value={type} onChange={(e) => setType(e.target.value)}>
+              <option value="">All</option>
+              <option value="income">Income</option>
+              <option value="expense">Expense</option>
+            </select>
+          </label>
+
+          <button type="button" className="transaction-search-clear"
+            onClick={clearFilters}>
+            Reset
+          </button>
+        </div>
+      )}
 
       <div className="transaction-table-wrap">
         <table className="balance-box">
@@ -191,7 +252,7 @@ function MonkeyBookTrans() {
 
       {transactions.length > 0 && filteredTransactions.length === 0 && (
         <p className="transaction-empty">
-          No transactions match “{searchValue.trim()}”.
+          No transactions match your search or filters.
         </p>
       )}
 
