@@ -1904,3 +1904,29 @@ body:has(.navbar) {
   opacity: 0.45;
   cursor: not-allowed;
 }
+
+/* Large remarks box */
+.transaction-field textarea {
+  width: 100%;
+  min-height: 130px;
+  padding: 12px 13px;
+  border: 1px solid #e1e7de;
+  border-radius: 10px;
+  outline: none;
+  background: #fff;
+  color: #283c30;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.6;
+  resize: vertical;
+}
+
+.transaction-field textarea:focus {
+  border-color: #8eab8e;
+  box-shadow: 0 0 0 3px rgba(115, 151, 112, 0.13);
+}
+
+/* Keep paragraph breaks in the table */
+.transaction-remarks {
+  white-space: pre-wrap;
+}
