@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, NavLink, useNavigate } from "react-router-dom";
 import AddTransaction from "../Components/AddNewTrans"
 import { logout } from "../api/auth";
 
@@ -31,10 +31,10 @@ function Navbar() {
 
       <ul className="nav-links">
         <li>
-          <Link to="/home">Home</Link>
+          <NavLink to="/home">Home</NavLink>
         </li>
         <li>
-          <Link to="/workspace">WorkSpace</Link>
+          <NavLink to="/workspace">WorkSpace</NavLink>
         </li>
         <li>
           <button
