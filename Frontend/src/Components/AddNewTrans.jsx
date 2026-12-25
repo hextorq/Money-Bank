@@ -1,4 +1,3 @@
-
 import { useEffect, useState } from "react";
 
 import { addTransaction, updateTransaction } from "../api/transactions";
@@ -21,10 +20,10 @@ function AddTransaction({ mode, transaction, onClose, onSuccess }) {
     if (mode === "edit" && transaction) {
       setFormData({
         date: transaction.created_at?.slice(0, 10) || "",
-  description: transaction.transaction_name || "",
-  amount: transaction.amount ?? "",
-  type: transaction.transaction_type?.toLowerCase() || "",
-  remarks: transaction.description || "",
+        description: transaction.transaction_name || "",
+        amount: transaction.amount ?? "",
+        type: transaction.transaction_type?.toLowerCase() || "",
+        remarks: transaction.description || "",
       });
     } else {
       setFormData({
@@ -60,170 +59,172 @@ function AddTransaction({ mode, transaction, onClose, onSuccess }) {
   };
 
   const handleSubmit = async (e) => {
-  e.preventDefault();
-  setSaving(true);
-  setError("");
+    e.preventDefault();
+    setSaving(true);
+    setError("");
 
-  try {
-    const isEditing = mode === "edit";
+    try {
+      const isEditing = mode === "edit";
 
-    if (isEditing && !transaction?.id) {
-      throw new Error("Transaction ID is missing.");
-    }
+      if (isEditing && !transaction?.id) {
+        throw new Error("Transaction ID is missing.");
+      }
 
-    const payload = {
+      const payload = {
         transaction_name: formData.description,
         amount: Number(formData.amount),
         transaction_type: formData.type.toLowerCase(),
         description: formData.remarks || null,
         created_at: formData.date,
-    };
+      };
 
-    if (isEditing) {
-      await updateTransaction(transaction.id, payload);
-    } else {
-      await addTransaction(payload);
+      if (isEditing) {
+        await updateTransaction(transaction.id, payload);
+      } else {
+        await addTransaction(payload);
+      }
+
+      await onSuccess?.();
+      onClose();
+    } catch (err) {
+      setError(err.message || "Something went wrong.");
+    } finally {
+      setSaving(false);
     }
-
-    await onSuccess?.();
-    onClose();
-  } catch (err) {
-    setError(err.message || "Something went wrong.");
-  } finally {
-    setSaving(false);
-  }
-};
+  };
   return (
-  <div
-    className="transaction-modal-backdrop"
-    onMouseDown={(event) => {
-      if (event.target === event.currentTarget && !saving) onClose();
-    }}
-  >
-    <section
-      className="transaction-container"
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="transaction-modal-title"
+    <div
+      className="transaction-modal-backdrop"
+      onMouseDown={(event) => {
+        if (event.target === event.currentTarget && !saving) onClose();
+      }}
     >
-      <div className="transaction-modal-heading">
-        <div>
-          <p className="transaction-modal-eyebrow">
-            {mode === "edit" ? "UPDATE YOUR RECORD" : "KEEP TRACK"}
-          </p>
-          <h2 id="transaction-modal-title">
-            {mode === "edit" ? "Edit Transaction" : "Add Transaction"}
-          </h2>
+      <section
+        className="transaction-container"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="transaction-modal-title"
+      >
+        <div className="transaction-modal-heading">
+          <div>
+            <p className="transaction-modal-eyebrow">
+              {mode === "edit" ? "UPDATE YOUR RECORD" : "KEEP TRACK"}
+            </p>
+            <h2 id="transaction-modal-title">
+              {mode === "edit" ? "Edit Transaction" : "Add Transaction"}
+            </h2>
+          </div>
+
+          <button
+            className="transaction-modal-close"
+            type="button"
+            onClick={onClose}
+            aria-label="Close transaction form"
+            disabled={saving}
+          >
+            ×
+          </button>
         </div>
 
-        <button
-          className="transaction-modal-close"
-          type="button"
-          onClick={onClose}
-          aria-label="Close transaction form"
-          disabled={saving}
-        >
-          ×
-        </button>
-      </div>
-
-      <form className="transaction-form" onSubmit={handleSubmit}>
-        <label className="transaction-field">
-          <span>Date</span>
-          <input
-            type="date"
-            name="date"
-            value={formData.date}
-            onChange={handleChange}
-            required
-          />
-        </label>
-
-        <label className="transaction-field">
-          <span>Transaction Name</span>
-          <input
-            type="text"
-            name="description"
-            placeholder="What was this transaction for?"
-            value={formData.description}
-            onChange={handleChange}
-            required
-          />
-        </label>
-
-        <label className="transaction-field">
-          <span>Amount</span>
-          <div className="transaction-amount-input">
-            <span aria-hidden="true">₹</span>
+        <form className="transaction-form" onSubmit={handleSubmit}>
+          <label className="transaction-field">
+            <span>Date</span>
             <input
-              type="number"
-              name="amount"
-              placeholder="0.00"
-              min="0.01"
-              step="0.01"
-              value={formData.amount}
+              type="date"
+              name="date"
+              value={formData.date}
               onChange={handleChange}
               required
             />
+          </label>
+
+          <label className="transaction-field">
+            <span>Transaction Name</span>
+            <input
+              type="text"
+              name="description"
+              placeholder="What was this transaction for?"
+              value={formData.description}
+              onChange={handleChange}
+              required
+            />
+          </label>
+
+          <label className="transaction-field">
+            <span>Amount</span>
+            <div className="transaction-amount-input">
+              <span aria-hidden="true">₹</span>
+              <input
+                type="number"
+                name="amount"
+                placeholder="0.00"
+                min="0.01"
+                step="0.01"
+                value={formData.amount}
+                onChange={handleChange}
+                required
+              />
+            </div>
+          </label>
+
+          <label className="transaction-field">
+            <span>Type</span>
+            <select
+              name="type"
+              value={formData.type}
+              onChange={handleChange}
+              required
+            >
+              <option value="">Select type</option>
+              <option value="income">Income</option>
+              <option value="expense">Expense</option>
+            </select>
+          </label>
+
+          <label className="transaction-field transaction-field-wide">
+            <span>
+              Remarks <small>(optional)</small>
+            </span>
+            <textarea
+              name="remarks"
+              rows={6}
+              placeholder="Add a note"
+              value={formData.remarks}
+              onChange={handleChange}
+            />
+          </label>
+
+          {error && (
+            <p className="error-message" role="alert">
+              {error}
+            </p>
+          )}
+
+          <div className="transaction-form-actions">
+            <button
+              className="transaction-cancel-button"
+              type="button"
+              onClick={onClose}
+              disabled={saving}
+            >
+              Cancel
+            </button>
+
+            <button
+              className="transaction-submit-button"
+              type="submit"
+              disabled={saving}
+            >
+              {saving
+                ? "Saving..."
+                : mode === "edit"
+                  ? "Save Changes"
+                  : "Add Transaction"}
+            </button>
           </div>
-        </label>
-
-        <label className="transaction-field">
-          <span>Type</span>
-          <select
-            name="type"
-            value={formData.type}
-            onChange={handleChange}
-            required
-          >
-            <option value="">Select type</option>
-            <option value="income">Income</option>
-            <option value="expense">Expense</option>
-          </select>
-        </label>
-
-        <label className="transaction-field transaction-field-wide">
-          <span>Remarks <small>(optional)</small></span>
-          <input
-            type="text"
-            name="remarks"
-            placeholder="Add a note"
-            value={formData.remarks}
-            onChange={handleChange}
-          />
-        </label>
-
-        {error && (
-          <p className="error-message" role="alert">
-            {error}
-          </p>
-        )}
-
-        <div className="transaction-form-actions">
-          <button
-            className="transaction-cancel-button"
-            type="button"
-            onClick={onClose}
-            disabled={saving}
-          >
-            Cancel
-          </button>
-
-          <button
-            className="transaction-submit-button"
-            type="submit"
-            disabled={saving}
-          >
-            {saving
-              ? "Saving..."
-              : mode === "edit"
-                ? "Save Changes"
-                : "Add Transaction"}
-          </button>
-        </div>
-      </form>
-    </section>
-  </div>
-);
+        </form>
+      </section>
+    </div>
+  );
 }
 export default AddTransaction;
