@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { Link, NavLink, useNavigate } from "react-router-dom";
 import AddTransaction from "../Components/AddNewTrans";
 import { logout } from "../api/auth";
@@ -6,33 +6,26 @@ import { logout } from "../api/auth";
 function Navbar() {
   const navigate = useNavigate();
   const [showEdit, setShowEdit] = useState(false);
-  const [hovered, setHovered] = useState(false);
-  const [collapsed, setCollapsed] = useState(false);
+  // Remembered, so it stays the same when you change pages
+  const [collapsed, setCollapsed] = useState(
+    () => localStorage.getItem("sidebar-collapsed") === "true"
+  );
 
-  // Collapse 5 seconds after the mouse leaves
-  useEffect(() => {
-    if (hovered || showEdit) return;
-    const timer = setTimeout(() => setCollapsed(true), 5000);
-    return () => clearTimeout(timer);
-  }, [hovered, showEdit]);
-
-  const open = () => {
-    setHovered(true);
-    setCollapsed(false);
+  const toggle = () => {
+    localStorage.setItem("sidebar-collapsed", String(!collapsed));
+    setCollapsed(!collapsed);
   };
 
   return (
-    <nav
-      className={`navbar ${collapsed ? "navbar--collapsed" : ""}`}
-      onMouseEnter={open}
-      onMouseLeave={() => setHovered(false)}
-    >
-      {collapsed && (
-        <button type="button" className="nav-toggle" onClick={open}
-          aria-label="Open sidebar">
-          ☰
-        </button>
-      )}
+    <nav className={`navbar ${collapsed ? "navbar--collapsed" : ""}`}>
+      <button
+        type="button"
+        className="nav-arrow"
+        onClick={toggle}
+        aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
+      >
+        {collapsed ? "›" : "‹"}
+      </button>
 
       <Link to="/home" className="logo">
         Money & Monkey
