@@ -91,7 +91,6 @@ function MonkeyBookTrans() {
     [
       item.transaction_name,
       item.amount,
-      item.transaction_type,
       item.description,
     ].some((value) =>
       String(value ?? "").toLowerCase().includes(normalizedSearch)
@@ -133,7 +132,7 @@ function MonkeyBookTrans() {
           <input
             id="transaction-search"
             type="search"
-            placeholder="Search by name, description, amount..."
+            placeholder="Search by transaction_name, description or amount"
             value={searchValue}
             onChange={(event) => setSearchValue(event.target.value)}
           />
