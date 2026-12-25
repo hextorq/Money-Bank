@@ -21,8 +21,7 @@ function Footer() {
           <div className="footer-links">
             <h3>Products</h3>
             {/* Placeholder links: replace "#" with real addresses */}
-            <a href="#">Expense Tracker</a>
-            <a href="#">Budget Planner</a>
+            <a href="https://hextorq.tech/products/">our products</a>
           </div>
 
           <div className="footer-contact">
