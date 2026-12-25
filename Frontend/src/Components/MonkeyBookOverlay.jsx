@@ -4,7 +4,7 @@ import {
   getTransactions as fetchTransactions,
   deleteTransaction,
 } from "../api/transactions";
-import "./TransactionFilter.css";
+
 
 function MonkeyBookTrans() {
   const [transactions, setTransactions] = useState([]);
