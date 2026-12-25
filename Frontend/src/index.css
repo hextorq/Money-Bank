@@ -1735,11 +1735,8 @@ button {
   }
 }
 
-
 /* Profit card */
 .profit {
-  padding: 28px;
-  border-radius: 18px;
   background: #eef2fb;
   border: 1px solid #d3ddf3;
   border-left: 5px solid #4a6fc4;
@@ -1757,11 +1754,18 @@ button {
   margin-bottom: 0;
 }
 
+@media (max-width: 600px) {
+  .profit {
+    padding: 22px;
+  }
+}
+
 @media (min-width: 901px) {
   .quickview-cards {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
+
 /* Sidebar */
 .navbar {
   position: fixed;
