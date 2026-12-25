@@ -29,7 +29,7 @@ function Navbar() {
       </button>
 
       <Link to="/home" className="logo">
-        Money & Monkey
+        Money Bank
       </Link>
 
       <button
