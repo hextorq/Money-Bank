@@ -5,7 +5,6 @@ import {
   deleteTransaction,
 } from "../api/transactions";
 
-
 function MonkeyBookTrans() {
   const [transactions, setTransactions] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -20,6 +19,13 @@ function MonkeyBookTrans() {
   const [month, setMonth] = useState(""); // YYYY-MM
   const [date, setDate] = useState(""); // YYYY-MM-DD
   const [type, setType] = useState(""); // "", "income" or "expense"
+
+  const [page, setPage] = useState(1);
+
+  // Back to page 1 when the search or filters change
+  useEffect(() => {
+    setPage(1);
+  }, [searchValue, month, date, type]);
 
   // GET all transactions
   const getTransactions = async () => {
@@ -83,13 +89,24 @@ function MonkeyBookTrans() {
     (!date || item.created_at?.startsWith(date)) &&
     (!type || item.transaction_type?.toLowerCase() === type) &&
     [
-      item.created_at?.slice(0, 10),
       item.transaction_name,
       item.amount,
+      item.transaction_type,
       item.description,
     ].some((value) =>
       String(value ?? "").toLowerCase().includes(normalizedSearch)
     )
+  );
+
+  const ROWS_PER_PAGE = 10;
+  const totalPages = Math.max(
+    1,
+    Math.ceil(filteredTransactions.length / ROWS_PER_PAGE)
+  );
+  const currentPage = Math.min(page, totalPages);
+  const pageRows = filteredTransactions.slice(
+    (currentPage - 1) * ROWS_PER_PAGE,
+    currentPage * ROWS_PER_PAGE
   );
 
   if (loading) return <p>Loading transactions...</p>;
@@ -116,7 +133,7 @@ function MonkeyBookTrans() {
           <input
             id="transaction-search"
             type="search"
-            placeholder="Search by transaction_name, description, amount..."
+            placeholder="Search by name, description, amount..."
             value={searchValue}
             onChange={(event) => setSearchValue(event.target.value)}
           />
@@ -192,7 +209,7 @@ function MonkeyBookTrans() {
           </thead>
 
           <tbody>
-            {filteredTransactions.map((item) => (
+            {pageRows.map((item) => (
               <tr key={item.id}>
                 <td>{item.created_at?.slice(0, 10)}</td>
 
@@ -242,6 +259,40 @@ function MonkeyBookTrans() {
           </tbody>
         </table>
       </div>
+
+      {filteredTransactions.length > 0 && (
+        <div
+          style={{
+            display: "flex",
+            justifyContent: "flex-end",
+            alignItems: "center",
+            gap: 12,
+            marginTop: 16,
+          }}
+        >
+          <button
+            type="button"
+            className="transaction-search-clear"
+            disabled={currentPage === 1}
+            onClick={() => setPage(currentPage - 1)}
+          >
+            Previous
+          </button>
+
+          <span>
+            Page {currentPage} of {totalPages}
+          </span>
+
+          <button
+            type="button"
+            className="transaction-search-clear"
+            disabled={currentPage === totalPages}
+            onClick={() => setPage(currentPage + 1)}
+          >
+            Next
+          </button>
+        </div>
+      )}
 
       {transactions.length === 0 && (
         <p className="transaction-empty">
