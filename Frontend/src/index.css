@@ -1956,15 +1956,33 @@ body:has(.navbar) {
 }
 
 @media (min-width: 701px) {
+  body {
+    transition: padding-left 0.6s ease;
+  }
+
+  .navbar {
+    overflow-x: hidden;
+    white-space: nowrap;
+    transition: width 0.6s ease, padding 0.6s ease;
+  }
+
+  .navbar > .logo,
+  .navbar > .nav-add-button,
+  .navbar > .nav-links {
+    transition: opacity 0.4s ease, visibility 0.4s;
+  }
+
   .navbar.navbar--collapsed {
     width: 28px;
-    padding: 0;
+    padding-left: 0;
+    padding-right: 0;
   }
 
   .navbar--collapsed > .logo,
   .navbar--collapsed > .nav-add-button,
   .navbar--collapsed > .nav-links {
-    display: none;
+    opacity: 0;
+    visibility: hidden;
   }
 
   body:has(.navbar--collapsed) {
