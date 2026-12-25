@@ -7,12 +7,11 @@ import { getTransactions } from "../api/transactions";
 const today = () => new Date().toLocaleDateString("en-CA"); // YYYY-MM-DD
 
 // Monday to Sunday of the week that contains this day
+// The 7 days ending on the chosen day
 const weekRange = (day) => {
   const start = new Date(`${day}T00:00:00Z`);
-  start.setUTCDate(start.getUTCDate() - ((start.getUTCDay() + 6) % 7));
-  const end = new Date(start);
-  end.setUTCDate(end.getUTCDate() + 6);
-  return [start.toISOString().slice(0, 10), end.toISOString().slice(0, 10)];
+  start.setUTCDate(start.getUTCDate() - 6);
+  return [start.toISOString().slice(0, 10), day];
 };
 
 // The PDF's built-in font has no ₹ symbol, so "Rs." is used
@@ -147,7 +146,7 @@ function ExportPdf() {
 
                 {period === "week" && (
                   <label className="transaction-field transaction-field-wide">
-                    <span>Any day in the week</span>
+                    <span>7 days ending on</span>
                     <input type="date" value={week} required
                       onChange={(e) => setWeek(e.target.value)} />
                   </label>
