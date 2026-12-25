@@ -1627,6 +1627,38 @@ button {
   }
 }
 
+/* Profit card */
+.profit {
+  background: #eef2fb;
+  border: 1px solid #d3ddf3;
+  border-left: 5px solid #4a6fc4;
+}
+
+.profit h2 {
+  font-size: 30px;
+  margin: 14px 0;
+  color: #183b2b;
+}
+
+.profit p {
+  color: #4a6fc4;
+  font-size: 14px;
+  margin-bottom: 0;
+}
+
+@media (max-width: 600px) {
+  .profit {
+    padding: 22px;
+  }
+}
+
+@media (min-width: 901px) {
+  .quickview-cards {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+
 .auth-page {
   min-height: 100vh;
   display: grid;
@@ -1736,36 +1768,6 @@ button {
   }
 }
 
-/* Profit card */
-.profit {
-  background: #eef2fb;
-  border: 1px solid #d3ddf3;
-  border-left: 5px solid #4a6fc4;
-}
-
-.profit h2 {
-  font-size: 30px;
-  margin: 14px 0;
-  color: #183b2b;
-}
-
-.profit p {
-  color: #4a6fc4;
-  font-size: 14px;
-  margin-bottom: 0;
-}
-
-@media (max-width: 600px) {
-  .profit {
-    padding: 22px;
-  }
-}
-
-@media (min-width: 901px) {
-  .quickview-cards {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-}
 
 /* Sidebar */
 .navbar {
@@ -1780,7 +1782,7 @@ button {
   align-items: stretch;
   justify-content: flex-start;
   gap: 24px;
-  border-radius: 0 18px 18px 0;
+  border-radius: 0;
   overflow-y: auto;
 }
 
