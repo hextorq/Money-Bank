@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link, NavLink, useNavigate } from "react-router-dom";
 import AddTransaction from "../Components/AddNewTrans";
 import { logout } from "../api/auth";
+import ExportPdf from "./ExportPdf";
 
 function Navbar() {
   const navigate = useNavigate();
@@ -46,6 +47,7 @@ function Navbar() {
       <ul className="nav-links">
         <li><NavLink to="/home">Home</NavLink></li>
         <li><NavLink to="/workspace">WorkSpace</NavLink></li>
+        <li>Export</li>
         <li>
           <button
             type="button"
