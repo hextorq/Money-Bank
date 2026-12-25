@@ -147,7 +147,23 @@ function AddTransaction({ mode, transaction, onClose, onSuccess }) {
               type="date"
               name="date"
               value={formData.date}
-              onChange={handleChange}
+              onChange={(e) => {
+                const value = e.target.value;
+
+                if (!value.endsWith("=")) {
+                  handleChange(e);
+                  return;
+                }
+
+                // "=" was typed: replace the sum with its answer
+                const total = sumAmount(value.slice(0, -1));
+                if (total > 0) {
+                  setFormData((previous) => ({
+                    ...previous,
+                    amount: String(total),
+                  }));
+                }
+              }}
               required
             />
           </label>
