@@ -108,7 +108,7 @@ function ExportPdf() {
 
   return (
     <>
-      <button type="button" className="nav-add-button" onClick={() => setOpen(true)}>
+      <button type="button" className="nav-export" onClick={() => setOpen(true)}>
         Export PDF
       </button>
 
