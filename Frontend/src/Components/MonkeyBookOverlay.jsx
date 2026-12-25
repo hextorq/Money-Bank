@@ -17,7 +17,6 @@ function MonkeyBookTrans() {
 
   const [showFilters, setShowFilters] = useState(false);
   const [month, setMonth] = useState(""); // YYYY-MM
-  const [date, setDate] = useState(""); // YYYY-MM-DD
   const [type, setType] = useState(""); // "", "income" or "expense"
 
   const [page, setPage] = useState(1);
@@ -25,7 +24,7 @@ function MonkeyBookTrans() {
   // Back to page 1 when the search or filters change
   useEffect(() => {
     setPage(1);
-  }, [searchValue, month, date, type]);
+  }, [searchValue, month, type]);
 
   // GET all transactions
   const getTransactions = async () => {
@@ -76,21 +75,22 @@ function MonkeyBookTrans() {
   // Search
   const normalizedSearch = searchValue.trim().toLowerCase();
 
-  const isFiltered = Boolean(month || date || type);
+  const isFiltered = Boolean(month || type);
 
   const clearFilters = () => {
     setMonth("");
-    setDate("");
     setType("");
   };
 
   const filteredTransactions = transactions.filter((item) =>
     (!month || item.created_at?.startsWith(month)) &&
-    (!date || item.created_at?.startsWith(date)) &&
     (!type || item.transaction_type?.toLowerCase() === type) &&
     [
+      item.created_at?.slice(0, 10), // 2026-11-17
+      item.created_at?.slice(0, 10).split("-").reverse().join("-"), // 17-11-2026
       item.transaction_name,
       item.amount,
+      item.transaction_type,
       item.description,
     ].some((value) =>
       String(value ?? "").toLowerCase().includes(normalizedSearch)
@@ -132,7 +132,7 @@ function MonkeyBookTrans() {
           <input
             id="transaction-search"
             type="search"
-            placeholder="Search by transaction_name, description or amount"
+            placeholder="Search by date, name, description, amount..."
             value={searchValue}
             onChange={(event) => setSearchValue(event.target.value)}
           />
@@ -168,13 +168,7 @@ function MonkeyBookTrans() {
           <label>
             Month
             <input type="month" value={month}
-              onChange={(e) => { setMonth(e.target.value); setDate(""); }} />
-          </label>
-
-          <label>
-            Date
-            <input type="date" value={date}
-              onChange={(e) => { setDate(e.target.value); setMonth(""); }} />
+              onChange={(e) => setMonth(e.target.value)} />
           </label>
 
           <label>
